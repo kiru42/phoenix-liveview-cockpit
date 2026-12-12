@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html
+  lang={assigns[:lang] || "fr"}
+  data-palette={assigns[:palette] || "creme"}
+  data-day={assigns[:palette] || "creme"}
+  data-night={assigns[:night] || "nuit"}
+  data-follow={if assigns[:follow] == false, do: "0", else: "1"}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Cockpit" suffix=" · Cockpit Phoenix" phx-no-format>{assigns[:page_title]}</.live_title>
+    <meta name="theme-color" content="#f4efe3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-apple-180.png" />
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

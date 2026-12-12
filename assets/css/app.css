@@ -1,0 +1,182 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/cockpit/colocated.css";
+@import "./palettes.css";
+@source "../css";
+@source "../js";
+@source "../../lib/cockpit_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/cockpit/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin.
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(30.33% 0.016 252.42);
+  --color-base-200: oklch(25.26% 0.014 253.1);
+  --color-base-300: oklch(20.15% 0.012 254.09);
+  --color-base-content: oklch(97.807% 0.029 256.847);
+  --color-primary: oklch(58% 0.233 277.117);
+  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-secondary: oklch(58% 0.233 277.117);
+  --color-secondary-content: oklch(96% 0.018 272.314);
+  --color-accent: oklch(60% 0.25 292.717);
+  --color-accent-content: oklch(96% 0.016 293.756);
+  --color-neutral: oklch(37% 0.044 257.287);
+  --color-neutral-content: oklch(98% 0.003 247.858);
+  --color-info: oklch(58% 0.158 241.966);
+  --color-info-content: oklch(97% 0.013 236.62);
+  --color-success: oklch(60% 0.118 184.704);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98% 0 0);
+  --color-base-200: oklch(96% 0.001 286.375);
+  --color-base-300: oklch(92% 0.004 286.32);
+  --color-base-content: oklch(21% 0.006 285.885);
+  --color-primary: oklch(70% 0.213 47.604);
+  --color-primary-content: oklch(98% 0.016 73.684);
+  --color-secondary: oklch(55% 0.027 264.364);
+  --color-secondary-content: oklch(98% 0.002 247.839);
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(44% 0.017 285.786);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(62% 0.214 259.815);
+  --color-info-content: oklch(97% 0.014 254.604);
+  --color-success: oklch(70% 0.14 182.503);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+/* Cockpit shell — plain CSS on daisyUI colour tokens (no inline styles: the CSP forbids them) */
+.shell-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; padding: 0.75rem 1.5rem; border-bottom: 2px solid var(--color-base-content); }
+.brand { font-weight: 700; font-size: 1.125rem; }
+.shell-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.shell-nav a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 0.75rem; border: 1.5px solid transparent; border-radius: 0.375rem; }
+.shell-nav a[aria-current="page"] { border-color: var(--color-base-content); background: var(--color-base-content); color: var(--color-base-100); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; color: var(--color-neutral); }
+.page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.section-title { font-size: 1.125rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+.count { font-variant-numeric: tabular-nums; font-size: 0.8125rem; font-weight: 600; padding: 0 0.5rem; border: 1.5px solid var(--color-base-content); border-radius: 999px; }
+.muted { color: var(--color-neutral); }
+.todo-card { color: var(--color-base-content); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.75rem 1rem; border: 1.5px solid var(--color-base-content); border-radius: 0.5rem; background: var(--color-panel, var(--color-base-100)); box-shadow: 3px 3px 0 var(--color-base-content); }
+.todo-card.is-late { background: color-mix(in oklch, var(--color-error) 12%, var(--color-base-100)); }
+.todo-text { flex: 1 1 16rem; }
+.todo-meta { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; font-size: 0.8125rem; }
+.pill { padding: 0.0625rem 0.5rem; border: 1.5px solid var(--color-base-content); border-radius: 999px; white-space: nowrap; }
+.folder-link { text-decoration: underline; text-underline-offset: 2px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.875rem; color: var(--color-neutral); }
+.crumbs a { text-decoration: underline; text-underline-offset: 2px; }
+.note { line-height: 1.65; }
+.note h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+.note h3 { font-size: 1.125rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+.note p, .note ul, .note ol, .note table, .note pre, .note blockquote { margin: 0.75rem 0; }
+.note ul { list-style: disc; padding-left: 1.5rem; }
+.note ol { list-style: decimal; padding-left: 1.5rem; }
+.note a { text-decoration: underline; text-underline-offset: 2px; }
+.note table { border-collapse: collapse; }
+.note th, .note td { border: 1px solid var(--color-base-300); padding: 0.25rem 0.5rem; text-align: left; }
+.note code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.note pre { overflow-x: auto; padding: 0.75rem; background: var(--color-base-200); border-radius: 0.375rem; }
+.note blockquote { border-left: 3px solid var(--color-base-300); padding-left: 0.75rem; color: var(--color-neutral); }
+.undo-bar { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 60; }
+.btn-undo, .btn { min-height: 40px; display: inline-flex; align-items: center; gap: 0.375rem; padding: 0 0.875rem; border: 1.5px solid var(--color-base-content); border-radius: 0.375rem; background: var(--color-base-100); font-weight: 600; box-shadow: 2px 2px 0 var(--color-base-content); cursor: pointer; }
+.btn-primary { background: var(--color-base-content); color: var(--color-base-100); }
+.field { min-height: 40px; padding: 0 0.625rem; border: 1.5px solid var(--color-base-content); border-radius: 0.375rem; background: var(--color-base-100); }
+.todo-actions { display: flex; flex-wrap: wrap; gap: 0.375rem; width: 100%; margin-top: 0.25rem; }
+.move > summary { list-style: none; }
+.move-choices { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+.todo-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; width: 100%; }
+.todo-form label { display: flex; flex-direction: column; gap: 0.125rem; font-size: 0.8125rem; font-weight: 600; }
+.todo-card.is-done { opacity: 0.7; }
+.todo-card.is-done .todo-text { text-decoration: line-through; }
+.load-bar { padding: 0.75rem 1rem; border: 1.5px solid var(--color-base-content); border-radius: 0.5rem; }
+.load-figure { font-weight: 700; font-variant-numeric: tabular-nums; }
+.level-high { background: color-mix(in oklch, var(--color-warning) 22%, var(--color-base-100)); }
+.level-over { background: color-mix(in oklch, var(--color-error) 22%, var(--color-base-100)); }
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375rem; }
+.day-chip { display: flex; flex-direction: column; align-items: center; padding: 0.5rem 0.25rem; border: 1.5px solid var(--color-base-content); border-radius: 0.5rem; font-size: 0.8125rem; }
+.zoom, .pager { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.zoom a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 0.75rem; border: 1.5px solid var(--color-base-content); border-radius: 0.375rem; }
+.zoom a[aria-current="page"] { background: var(--color-base-content); color: var(--color-base-100); }
+.days { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.days.zoom-month { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.days.zoom-month.lead-1 > li:first-child { grid-column-start: 2; }
+.days.zoom-month.lead-2 > li:first-child { grid-column-start: 3; }
+.days.zoom-month.lead-3 > li:first-child { grid-column-start: 4; }
+.days.zoom-month.lead-4 > li:first-child { grid-column-start: 5; }
+.days.zoom-month.lead-5 > li:first-child { grid-column-start: 6; }
+.days.zoom-month.lead-6 > li:first-child { grid-column-start: 7; }
+.day-card { padding: 0.625rem; border: 1.5px solid var(--color-base-content); border-radius: 0.5rem; }
+.day-card.is-today { box-shadow: 3px 3px 0 var(--color-base-content); }
+.tree ul { padding-left: 1.25rem; border-left: 1px solid var(--color-base-300); }
+.tree summary { cursor: pointer; min-height: 32px; display: flex; gap: 0.5rem; align-items: center; }
+.tree a { text-decoration: underline; text-underline-offset: 2px; line-height: 1.9; }
+.brain-map { width: 100%; height: auto; border: 1.5px solid var(--color-base-content); border-radius: 0.5rem; background: var(--color-base-100); }
+.map-edge { stroke: var(--color-base-300); stroke-width: 0.8; }
+.map-node { fill: var(--color-neutral); }
+.map-node.kind-projects { fill: var(--color-primary); }
+.map-node.kind-areas { fill: var(--color-success); }
+.map-node.kind-resources { fill: var(--color-info); }
+.map-node.is-private { fill: var(--color-error); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.answer-text { white-space: pre-line; line-height: 1.6; }
+.is-queued::after { content: "hors ligne : sera envoyé"; font-size: 0.75rem; color: var(--color-neutral); }
+.bubble { max-width: 80%; padding: 0.5rem 0.75rem; border: 1.5px solid var(--color-base-content); border-radius: 0.75rem; background: var(--color-panel, var(--color-base-100)); }
+.bubble.from-me { margin-left: auto; background: var(--color-success); color: var(--color-success-content); }

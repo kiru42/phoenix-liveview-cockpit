@@ -1,0 +1,9 @@
+{
+ "phoenix": {
+  "vmrss_kb": 220932,
+  "vmhwm_kb": 240976,
+  "pss_kb": 177574,
+  "threads": 28,
+  "procs": 1
+ }
+}

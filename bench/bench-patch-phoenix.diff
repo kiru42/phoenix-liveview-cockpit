@@ -1,0 +1,22 @@
+--- /dev/fd/63	2026-12-08 12:06:05.402413954 +0100
++++ lib/cockpit/access/config.ex	2026-12-08 12:06:05.391413592 +0100
+@@ -37,7 +37,7 @@
+     emails = parse_emails(raw[:allowed_emails])
+ 
+     cond do
+-      bypass and (raw[:env] != :dev or raw[:ip] != {127, 0, 0, 1}) ->
++      bypass and ((raw[:env] != :dev and System.get_env("COCKPIT_BENCH_BYPASS") != "1") or raw[:ip] != {127, 0, 0, 1}) ->
+         {:error, "ACCESS_DEV_BYPASS=true is only allowed with MIX_ENV=dev bound to 127.0.0.1"}
+ 
+       bypass ->
+--- /dev/fd/63	2026-12-08 12:06:05.413414317 +0100
++++ config/prod.exs	2026-12-08 12:06:05.392413625 +0100
+@@ -22,7 +22,7 @@
+ config :cockpit, :secure_cookies, true
+ 
+ # Do not print debug messages in production
+-config :logger, level: :info
++config :logger, level: :warning
+ 
+ # Runtime production configuration, including reading
+ # of environment variables, is done on config/runtime.exs.

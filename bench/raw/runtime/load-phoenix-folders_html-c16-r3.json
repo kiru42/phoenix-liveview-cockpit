@@ -1,0 +1,32 @@
+{
+ "rps": 14.638103938563573,
+ "p50_ms": 1037.626768,
+ "p95_ms": 1521.222674,
+ "p99_ms": 1884.1007680000002,
+ "avg_ms": 1079.3047728160186,
+ "requests": 462,
+ "ok_2xx": 462,
+ "non_2xx": 0,
+ "errors": 0,
+ "status_codes": {
+  "200": 462
+ },
+ "error_kinds": {},
+ "peak_vmrss_kb": 312924,
+ "cpu_s": 47.11,
+ "cpu_ms_per_1k_req": 101969.69696969698,
+ "loadavg_before": [
+  "7.06",
+  "8.04",
+  "7.95"
+ ],
+ "loadavg_after": [
+  "6.76",
+  "7.89",
+  "7.91"
+ ],
+ "app": "phoenix",
+ "scenario": "folders_html",
+ "concurrency": 16,
+ "run": 3
+}

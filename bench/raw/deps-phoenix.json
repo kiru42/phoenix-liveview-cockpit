@@ -1,0 +1,9 @@
+{
+ "commit": "81cea529a98b",
+ "direct": 20,
+ "direct_prod": 18,
+ "lock_packages": 46,
+ "in_artifact": 36,
+ "otp_apps_in_release": 14,
+ "in_artifact_note": "hex packages shipped in the release lib/ (OTP apps such as crypto, ssl counted apart)"
+}

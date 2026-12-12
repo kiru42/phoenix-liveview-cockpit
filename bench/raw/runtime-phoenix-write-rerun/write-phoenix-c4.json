@@ -1,0 +1,79 @@
+{
+ "app": "phoenix",
+ "concurrency": 4,
+ "iterations_per_worker": 10,
+ "wall_s": 39.92714704293758,
+ "writes_ok": 73,
+ "failures": 4,
+ "fail_samples": [
+  {
+   "step": "tick",
+   "liveview": "phx_error"
+  },
+  {
+   "step": "tick",
+   "liveview": "phx_error"
+  },
+  {
+   "step": "undo",
+   "liveview": "phx_error"
+  },
+  {
+   "step": "tick",
+   "reply": "{\"status\": \"ok\", \"response\": {\"diff\": {\"0\": {\"13\": {\"2\": {\"k\": {\"0\": {\"3\": \"28\", \"4\": \"\", \"5\": {\"1\": {\"k\": {\"0\": {\"1\": \" data-todo=\\\"projects/open-source-cli/Roadmap.md#10\\\"\", \"2\": \"Fix the reading notes #292\", \"4\": {\"0\": \"1 h 30\", \"s\": 0}, \"6\": {\"0\": \" phx-value-id=\\\"projects/open-source-cli/Roadma"
+  }
+ ],
+ "writes_per_s": 1.8283299811402989,
+ "sample_ids": [
+  "projects/open-source-cli/Roadmap.md#14",
+  "areas/blog/Roadmap.md#22",
+  "areas/learning/Roadmap.md#23",
+  "areas/home/Roadmap.md#14"
+ ],
+ "tick_post_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "max": null,
+  "mean": null
+ },
+ "undo_post_ms": {
+  "n": 0,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "max": null,
+  "mean": null
+ },
+ "tick_cycle_ms": {
+  "n": 37,
+  "p50": 2210.911778965965,
+  "p95": 2712.055631214753,
+  "p99": 3178.2324120867997,
+  "max": 3178.2324120867997,
+  "mean": 2139.878960578023
+ },
+ "undo_cycle_ms": {
+  "n": 36,
+  "p50": 1849.6540479827672,
+  "p95": 2134.3305041082203,
+  "p99": 2707.867704099044,
+  "max": 2707.867704099044,
+  "mean": 1845.5557170349898
+ },
+ "ws_join_ms": {
+  "n": 7,
+  "p50": 705.5138039868325,
+  "p95": 779.8459101468325,
+  "p99": 779.8459101468325,
+  "max": 779.8459101468325,
+  "mean": 702.1083107018577
+ },
+ "cpu_s": 59.29,
+ "loadavg_before": [
+  "4.82",
+  "5.39",
+  "6.09"
+ ]
+}

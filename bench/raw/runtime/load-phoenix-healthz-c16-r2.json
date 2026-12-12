@@ -1,0 +1,32 @@
+{
+ "rps": 2516.9408801092204,
+ "p50_ms": 5.145283,
+ "p95_ms": 13.467284,
+ "p99_ms": 27.620559999999998,
+ "avg_ms": 6.339139292218888,
+ "requests": 75529,
+ "ok_2xx": 75529,
+ "non_2xx": 0,
+ "errors": 0,
+ "status_codes": {
+  "200": 75529
+ },
+ "error_kinds": {},
+ "peak_vmrss_kb": 283848,
+ "cpu_s": 48.57,
+ "cpu_ms_per_1k_req": 643.0642534655562,
+ "loadavg_before": [
+  "6.72",
+  "7.30",
+  "8.09"
+ ],
+ "loadavg_after": [
+  "7.36",
+  "7.39",
+  "8.09"
+ ],
+ "app": "phoenix",
+ "scenario": "healthz",
+ "concurrency": 16,
+ "run": 2
+}

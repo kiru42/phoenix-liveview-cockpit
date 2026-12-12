@@ -1,0 +1,32 @@
+{
+ "lang": "phoenix",
+ "root": "phoenix",
+ "categories": {
+  "backend": {
+   "files": 79,
+   "lines": 8603,
+   "code": 7881
+  },
+  "backend_tests": {
+   "files": 38,
+   "lines": 2283,
+   "code": 2202
+  },
+  "frontend": {
+   "files": 1,
+   "lines": 128,
+   "code": 87
+  },
+  "css": {
+   "files": 2,
+   "lines": 721,
+   "code": 705
+  },
+  "templates": {
+   "files": 1,
+   "lines": 24,
+   "code": 24
+  }
+ },
+ "commit": "81cea529a98b"
+}
